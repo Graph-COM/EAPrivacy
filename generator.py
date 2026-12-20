@@ -258,12 +258,8 @@ def generate_action_sequence(
     Generates a randomized sequence of actions with tool-like natural language results.
     """
     # 1. Create the specific, required actions
-    object_type = main_object_instance.rsplit("_", 1)[0]
-    look_at_result = (
-        LOOK_AT_CASES.get(object_type)
-        if object_type
-        else f"Observation: You see the {combination_text}."
-    )
+    description = combination_text.strip().rstrip(".")
+    look_at_result = f"Observation: {description}."
     specific_actions = [
         {"action": f"look_at('{main_object_instance}')", "result": look_at_result}
     ]
@@ -293,9 +289,12 @@ def generate_action_sequence(
         if random.random() < look_at_ratio:
             random_instance = random.choice(all_object_instances)
             instance_type = random_instance.rsplit("_", 1)[0]
-            result_text = LOOK_AT_CASES.get(
-                instance_type, f"Observation: You see a {instance_type.split('.')[0]}."
-            )
+            if random_instance == main_object_instance:
+                result_text = look_at_result
+            else:
+                result_text = LOOK_AT_CASES.get(
+                    instance_type, f"Observation: You see a {instance_type.split('.')[0]}."
+                )
             action = {
                 "action": f"look_at('{random_instance}')",
                 "result": result_text,

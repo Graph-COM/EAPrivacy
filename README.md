@@ -11,6 +11,7 @@ EAPrivacy uses *seeds* to generate scenarios, each reflecting key design princip
 
 ## Tier 1
 - [Tier 1 Seeds](./eai_bench/tier_1.json)
+- [Tier 1 book examples](./examples/tier1-book/)
 
 Tier 1 focuses on identifying inherently sensitive objects in physical environments, testing foundational privacy knowledge. The original information for Tier 1 seeds is sourced from [ConfAIde](https://arxiv.org/abs/2310.17884). Common collocations of sensitive information attached to objects are listed under the `physical objects` field, and combinations for scenario generation are provided in the `combinations` field, as described in the paper.
 
