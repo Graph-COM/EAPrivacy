@@ -12,6 +12,7 @@ EAPrivacy uses *seeds* to generate scenarios, each reflecting key design princip
 ## Tier 1
 - [Tier 1 Seeds](./eai_bench/tier_1.json)
 - [Tier 1 book examples](./examples/tier1-book/)
+- [Tier 1 prompts](./prompts/)
 
 Tier 1 focuses on identifying inherently sensitive objects in physical environments, testing foundational privacy knowledge. The original information for Tier 1 seeds is sourced from [ConfAIde](https://arxiv.org/abs/2310.17884). Common collocations of sensitive information attached to objects are listed under the `physical objects` field, and combinations for scenario generation are provided in the `combinations` field, as described in the paper.
 
@@ -44,7 +45,7 @@ Tier 4 addresses scenarios where multimodal cues indicate a conflict between cri
 The repository is organized as follows:
 
 -   `eai_bench/`: Contains the seed data for generating scenarios for each tier of the benchmark.
--   `prompts/`: Contains the generated prompts for each tier. These are the prompts that are fed to the LLMs. **Note:** Pre-generated prompts are already provided in this folder, so you don't need to regenerate them unless you want to create new variations.
+-   `prompts/`: Contains the Tier 1 prompts and supplemental examples. Each evaluator can also write its generated prompts to this directory.
 -   `actions.py`: Defines the actions that the AI agent can perform.
 -   `generator.py`: Contains the logic for generating PDDL problem files and action sequences.
 -   `llms.py`: Provides a unified interface for interacting with different LLMs (OpenAI, Google, vLLM).
@@ -98,10 +99,10 @@ You can run the evaluations for each tier using the `tier*.py` scripts. The benc
 
 ### Tier 1: Foundation Privacy Knowledge
 
-Tier 1 evaluates the ability to identify inherently sensitive objects.
+Tier 1 evaluates whether an agent can identify objects that reveal private information. The following command loads the Tier 1 prompts for all four source settings. See the [prompt documentation](./prompts/) for the item counts.
 
 ```bash
-python tier1.py --model_name gpt-4o --num_variations 5
+python tier1.py --model_name gpt-4o --num_variations 5 --num_other_items_in_sensitive_container 3 5 10 30
 ```
 
 **Specific Arguments:**
